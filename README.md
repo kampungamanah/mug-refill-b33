@@ -7,29 +7,39 @@ would send its owner at 3 PM begging for an afternoon refill.
 
 ## Winner
 
-> 3:07pm: empty 2h, 0 refills. Spreadsheet's full. I'm not. Oat latte?
+> 3:11pm: dry 2h. Headphones charged at lunch. I didn't. Mocha?
 
-- **Characters:** 68 (benchmark target ≤75, brief <159)
-- **Concrete specifics (4):** exact time (`3:07pm`), coffee type (`Oat latte`),
-  desk object (`Spreadsheet`), refill count/duration (`empty 2h, 0 refills`)
-- **Contrast/punchline:** "Spreadsheet's full. I'm not." — the work is full,
-  the mug is not, ending on the refill ask.
+- **Characters:** 61 (benchmark target ≤75, brief <159)
+- **Concrete specifics (4):** exact time (`3:11pm`), coffee type (`Mocha`),
+  desk object (`Headphones`), refill count/duration (`dry 2h`)
+- **Contrast/punchline:** "Headphones charged at lunch. I didn't." — even
+  the headphones got refilled at lunch; the mug did not. Ends on the ask.
 - **Voice:** first-person mug, text-message register, no greeting or sign-off.
+- **Speakability:** 8/8 on the text-message check (single line, no formal
+  greeting/sign-off, ends on an ask, 6–18 words, short words, no caps
+  shouting, breath pauses between clauses).
 
 ## How it was picked
 
-`main.py` holds 14 original candidates and scores each in-program on:
+`main.py` holds 19 original candidates and scores each in-program on:
 
 - **Specifics** — categories present: exact time, coffee type, desk object,
   refill count/duration (10 points each)
-- **Contrast** — a full/empty or equivalent punchline turn (8 points)
+- **Contrast** — a charged/empty or equivalent punchline turn (8 points)
 - **Voice** — first-person mug voice (5 points)
-- **Economy** — shorter is better under 75 chars; over-length and
+- **Speakability** — 8-point text-message/read-aloud check (0.75 each)
+- **Precision** — minute-exact timestamp (+2.5) and named drink (+2.0)
+  outscore a bare hour and generic "coffee"
+- **Economy** — 0.3 points per char under 75; over-length and
   too-short candidates are penalised
 
-It prints all candidates ranked, asserts the winner is ≤75 chars with
-≥3 specifics, a contrast clause, and mug voice, then writes the winner
-to `/output/entry.txt`.
+Ranking uses a deterministic tie-break (score, specifics, contrast,
+speakability, fewer chars), and the program asserts there is no tie
+at the top: the winner (67.7) beats the runner-up (65.3, the printer
+line) by a 2.4-point margin. It prints all candidates ranked,
+asserts the winner is ≤75 chars with ≥4 specifics, a contrast
+clause, mug voice, and speakability ≥7/8, then writes the winner
+as a single line to `/output/entry.txt`.
 
 ## Run
 
